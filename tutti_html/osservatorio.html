@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="it">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museo del Balì</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/bootstrap-grid.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/visita.css">
+</head>
+
+<body>
+
+<div class="container-fluid p-0 m-0">
+
+    <!-- MENU -->
+        <div class="row d-flex align-items-center px-3 py-3 m-0 navbar-row">
+
+            <!-- logo -->
+            <div class="col-4 col-md-4">
+                <div class="logo">
+                    <img src="img/logo_menu.svg" alt="logo" class="img-fluid">
+                </div>
+            </div>
+
+            <div class="col-7 col-md-3"></div>
+
+            <!-- desktop menu -->
+            <div class="col-1 col-md-5 d-none d-md-flex justify-content-end">
+                <div class="lista list-unstyled d-flex m-0 p-0">
+                    <ul>
+                        <li><a href="index.html" class="font-size-menù home">HOME</a></li>
+                        <li><a href="visita.html" class="font-size-menù menù-visita">VISITA</a></li>
+
+                        <li class="dropdown">
+                            <span class="font-size-menù menù-attività">ATTIVITÀ</span>
+                            <div class="dropdown-menu font-size-paragrafi">
+                                <a href="sale-interattive.html" class="dropdown-item">sale interattive</a>
+                                <a href="lab-planetario-osservatorio.html#laboratori" class="dropdown-item">laboratori
+                                    creativi</a>
+                                <a href="lab-planetario-osservatorio.html#planetario"
+                                    class="dropdown-item">planetario</a>
+                                <a href="lab-planetario-osservatorio.html#osservatorio"
+                                    class="dropdown-item">osservatorio</a>
+                            </div>
+                        </li>
+
+                        <li class="dropdown">
+                            <span class="font-size-menù menù-scuole">SCUOLE</span>
+                            <div class="dropdown-menu font-size-paragrafi">
+                                <a href="scuole.html" class="dropdown-item">organizza la visita</a>
+                                <a href="alternanza.html" class="dropdown-item">alternanza scuola-lavoro</a>
+                            </div>
+                        </li>
+
+                        <li><a href="storico.html" class="font-size-menù menù-storico">STORICO</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- hamburger -->
+            <div class="col-1 d-md-none d-flex justify-content-end mobile-menù">
+                <img src="img/menu-hamburger-svgrepo-com.svg" alt="menu" class="hamburger" id="menuToggle"
+                    style="cursor: pointer; width: 40px;">
+            </div>
+
+            <!-- mobile menu -->
+            <div id="mobileMenu" class="mobile-menu d-md-none">
+                <a href="index.html" class="font-size-menù home">HOME</a>
+                <a href="visita.html" class="font-size-menù menù-visita">VISITA</a>
+
+                <div class="dropdown">
+                    <span class="font-size-menù menù-attività">ATTIVITÀ</span>
+                    <div class="dropdown-menu">
+                        <a href="sale-interattive.html" class="dropdown-item">sale interattive</a>
+                        <a href="lab-planetario-osservatorio.html#laboratori" class="dropdown-item">laboratori
+                            creativi</a>
+                        <a href="lab-planetario-osservatorio.html#planetario" class="dropdown-item">planetario</a>
+                        <a href="lab-planetario-osservatorio.html#osservatorio" class="dropdown-item">osservatorio</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="font-size-menù menù-scuole">SCUOLE</span>
+                    <div class="dropdown-menu">
+                        <a href="scuole.html" class="dropdown-item">organizza la visita</a>
+                        <a href="alternanza.html" class="dropdown-item">alternanza scuola-lavoro</a>
+                    </div>
+                </div>
+
+                <a href="storico.html" class="font-size-menù menù-storico">STORICO</a>
+            </div>
+
+        </div>
+
+
+        <div class="row align-items-center justify-content-center text-center bg-arancione m-0">
+            <div class="col-10">
+                <div class="font-size-paragrafi">
+                    <p><span class="font-arancione">Scegli data e orario di visita e prenota qui sotto.</span> Al momento della prenotazione è obbligatorio pagare anche il biglietto di ingresso.</p>
+                </div>
+            </div>
+        </div>
+
+       <div class="row padding-top m-0 justify-content-center">
+    <div class="col-11 col-xl-10">
+        <div class="row">
+            
+            <div class="col-12 col-md-7 mb-4">
+                <div class="calendar-card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-4 px-2">
+                        <button id="prevMonth" class="btn btn-sm btn-outline-secondary">&lt;</button>
+                        <h5 id="monthDisplay" class="mb-0 fw-bold text-uppercase" style="letter-spacing: 1px;"></h5>
+                        <button id="nextMonth" class="btn btn-sm btn-outline-secondary">&gt;</button>
+                    </div>
+                    <div class="calendar-weekdays-row">
+                        <div>LUN</div><div>MAR</div><div>MER</div><div>GIO</div><div>VEN</div><div>SAB</div><div>DOM</div>
+                    </div>
+                    <div id="calendarDays" class="calendar-numbers-grid"></div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-5 mb-4">
+    <div class="calendar-card p-4 h-100">
+        <h5 class="fw-bold text-uppercase mb-4" style="color: #c56211;">Selezione Biglietti OSSERVATORIO</h5>
+        
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom ticket-selection-row" data-price="12">
+            <div>
+                <span class="d-block fw-bold">Intero</span>
+                <small class="text-muted">12,00€</small>
+            </div>
+            <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-sm btn-outline-orange rounded-circle btn-minus">-</button>
+                <span class="mx-3 fw-bold ticket-count">0</span>
+                <button type="button" class="btn btn-sm btn-outline-orange rounded-circle btn-plus">+</button>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom ticket-selection-row" data-price="7">
+            <div>
+                <span class="d-block fw-bold">Ridotto (6-17 anni)</span>
+                <small class="text-muted">7,00€</small>
+            </div>
+            <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-sm btn-outline-orange rounded-circle btn-minus">-</button>
+                <span class="mx-3 fw-bold ticket-count">0</span>
+                <button type="button" class="btn btn-sm btn-outline-orange rounded-circle btn-plus">+</button>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom ticket-selection-row" data-price="10">
+    <div>
+        <span class="d-block fw-bold">Over 65 (Convenzionati / Tesserati)</span>
+        <small class="text-muted">10,00€</small>
+    </div>
+    <div class="d-flex align-items-center">
+        <button type="button" class="btn btn-sm btn-outline-orange rounded-circle btn-minus">-</button>
+        <span class="mx-3 fw-bold ticket-count">0</span>
+        <button type="button" class="btn btn-sm btn-outline-orange rounded-circle btn-plus">+</button>
+    </div>
+</div>
+
+        <div class="mt-4 pt-2">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0">Totale</h5>
+                <h4 class="mb-0 fw-bold" id="totalPrice" style="color: #c56211;">0,00€</h4>
+            </div>
+        </div>
+    <div class="text-center">
+        <button class="book-button px-5 py-2" id="finalBookingBtn">Aggiungi al carrello</button>
+    </div>
+</div>
+    </div>
+</div>
+
+        </div>
+    </div>
+</div>
+        
+
+    <div id="bookingModal" class="custom-modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3 class="sottotitolo-biglietti text-center">Orari disponibili</h3>
+        <p class="text-center font-size-paragrafi" id="selectedDateDisplay"></p>
+        
+        <div class="row row-booking-minimal mt-4">
+            <div class="col-6"><div class="time-slot-card" onclick="selectTime(this)">15:00</div></div>
+            <div class="col-6"><div class="time-slot-card" onclick="selectTime(this)">15:30</div></div>
+            <div class="col-6"><div class="time-slot-card" onclick="selectTime(this)">16:00</div></div>
+            <div class="col-6"><div class="time-slot-card" onclick="selectTime(this)">16:30</div></div>
+            <div class="col-6"><div class="time-slot-card" onclick="selectTime(this)">17:00</div></div>
+            <div class="col-6"><div class="time-slot-card" onclick="selectTime(this)">17:30</div></div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <button class="book-button" id="confirmTime" style="display:none;">Conferma Orario</button>
+        </div>
+    </div>
+</div>
+
+        <div class="row d-flex pb-5 pt-5 m-0 navbar-row footer">
+            <div class="col-2 col-md-2 offset-md-1">
+                <div class="logo">
+                    <img src="img/logo_footer.webp" alt="logo" class="img-fluid">
+                </div>
+            </div>
+
+            <div class="col-2 col-md-2 offset-md-1">
+                <ul class="testo-footer">
+                    <li class="titoli-footer"><strong>Info</strong></li>
+                    <li><a href="#">Il Caffè del Balì</a></li>
+                    <li><a href="#">Lavora con noi</a></li>
+                    <li><a href="#">Alternanza scuola/lavoro</a></li>
+                    <li><a href="#">Compleanni</a></li>
+                    <li><a href="#">Noleggio struttura</a></li>
+                </ul>
+            </div>
+
+            <div class="col-2 col-md-2 offset-md-1">
+                <ul class="testo-footer">
+                    <li class="titoli-footer"><strong>Contatti</strong></li>
+                    <li>Fondazione "Villa del Balì"</li>
+                    <li><a href="https://www.google.it/maps/place/Museo+del+Bal%C3%AC">Loc San Martino snc<br>61036 Colli al Metauro (PU)</a></li>
+                    <li><a href="tel:+0721892390">0721 892390</a></li>
+                    <li><a href="mailto:info@museodelbali.it">info@museodelbali.it</a></li>
+                </ul>
+            </div>
+
+            <div class="col-2 col-md-2 offset-md-1">
+                <ul class="testo-footer">
+                    <li class="titoli-footer"><strong>Social</strong></li>
+                    <li><a href="https://www.facebook.com/museodelbali">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/museodelbali/">Instagram</a></li>
+                    <li><a href="https://www.youtube.com/user/museodelbali">Youtube</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+<script>
+// --- 1. GESTIONE MENU MOBILE ---
+document.getElementById('menuToggle').addEventListener('click', function () {
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenu.style.display = mobileMenu.style.display === 'flex' ? 'none' : 'flex';
+});
+
+// --- 2. LOGICA MODAL (FINESTRA ORARI) ---
+const modal = document.getElementById('bookingModal');
+const closeModal = document.querySelector('.close-modal');
+
+function handleDayClick(el, date) {
+    if (el.classList.contains('available')) {
+        // Evidenzia il giorno nel calendario
+        document.querySelectorAll('.day').forEach(d => d.classList.remove('selected'));
+        el.classList.add('selected');
+        
+        // Inserisce la data nel titolo del modal
+        document.getElementById('selectedDateDisplay').innerText = "Data: " + date;
+        
+        // Apre il modal
+        modal.style.display = "block";
+    }
+}
+
+function selectTime(el) {
+    // Gestisce la selezione visiva dell'orario
+    document.querySelectorAll('.time-slot-card').forEach(slot => slot.classList.remove('selected'));
+    el.classList.add('selected');
+    // Mostra il tasto conferma
+    document.getElementById('confirmTime').style.display = "inline-block";
+}
+
+// Chiusura modal
+closeModal.onclick = () => modal.style.display = "none";
+document.getElementById('confirmTime').onclick = () => modal.style.display = "none";
+window.onclick = (event) => {
+    if (event.target == modal) modal.style.display = "none";
+};
+
+// --- 3. LOGICA CALENDARIO DINAMICO ---
+let currentNavDate = new Date();
+const today = new Date();
+
+const availabilityData = {
+    "2026-01-10": "available", "2026-01-11": "available",
+    "2026-01-17": "available", "2026-01-18": "available",
+    "2026-01-24": "available", "2026-01-25": "available",
+    "2026-02-14": "available", "2026-02-15": "available",
+    "2026-02-21": "available", "2026-02-22": "available",
+    "2026-03-14": "available", "2026-03-15": "available",
+    "2026-03-21": "available", "2026-03-22": "available",
+};
+
+function renderCalendar() {
+    const monthDisplay = document.getElementById('monthDisplay');
+    const calendarDays = document.getElementById('calendarDays');
+    calendarDays.innerHTML = '';
+
+    const year = currentNavDate.getFullYear();
+    const month = currentNavDate.getMonth();
+
+    monthDisplay.innerText = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric' }).format(currentNavDate);
+
+    const firstDayIndex = new Date(year, month, 1).getDay();
+    let spaces = firstDayIndex === 0 ? 6 : firstDayIndex - 1;
+
+    for (let i = 0; i < spaces; i++) {
+        calendarDays.innerHTML += `<div class="day empty"></div>`;
+    }
+
+    const lastDay = new Date(year, month + 1, 0).getDate();
+
+    for (let day = 1; day <= lastDay; day++) {
+        const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        let statusClass = availabilityData[dateKey] || "";
+        let todayClass = (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) ? "today-highlight" : "";
+
+        calendarDays.innerHTML += `
+            <div class="day ${statusClass} ${todayClass}" onclick="handleDayClick(this, '${dateKey}')">
+                ${day}
+            </div>`;
+    }
+}
+
+document.getElementById('prevMonth').addEventListener('click', () => {
+    currentNavDate.setMonth(currentNavDate.getMonth() - 1);
+    renderCalendar();
+});
+
+document.getElementById('nextMonth').addEventListener('click', () => {
+    currentNavDate.setMonth(currentNavDate.getMonth() + 1);
+    renderCalendar();
+});
+
+// --- 4. LOGICA CALCOLO PREZZI ---
+document.querySelectorAll('.ticket-selection-row').forEach(row => {
+    const btnPlus = row.querySelector('.btn-plus');
+    const btnMinus = row.querySelector('.btn-minus');
+    const countDisplay = row.querySelector('.ticket-count');
+
+    btnPlus.addEventListener('click', () => {
+        let count = parseInt(countDisplay.innerText);
+        count++;
+        countDisplay.innerText = count;
+        updateTotal();
+    });
+
+    btnMinus.addEventListener('click', () => {
+        let count = parseInt(countDisplay.innerText);
+        if (count > 0) {
+            count--;
+            countDisplay.innerText = count;
+            updateTotal();
+        }
+    });
+});
+
+function updateTotal() {
+    let total = 0;
+    document.querySelectorAll('.ticket-selection-row').forEach(row => {
+        const count = parseInt(row.querySelector('.ticket-count').innerText);
+        const price = parseFloat(row.getAttribute('data-price'));
+        total += count * price;
+    });
+    document.getElementById('totalPrice').innerText = total.toFixed(2).replace('.', ',') + '€';
+}
+
+// Inizializza al caricamento
+renderCalendar();
+</script>
+</body>
+</html>
